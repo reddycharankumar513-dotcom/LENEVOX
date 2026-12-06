@@ -1,0 +1,82 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "@xyflow/react/dist/style.css";
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-sans: "Manrope", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+    --bg-canvas: #f7f9fc;
+    --bg-secondary: #eef2f8;
+    --bg-card: #ffffff;
+    --border-subtle: rgba(15, 23, 42, 0.1);
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --accent-violet: #6d4aff;
+    --accent-cyan: #0ea5e9;
+    --status-success: #059669;
+    --status-warning: #d97706;
+    --status-error: #e11d48;
+  }
+
+  .dark {
+    --bg-canvas: #080b18;
+    --bg-secondary: #10162a;
+    --bg-card: #151d35;
+    --border-subtle: rgba(245, 247, 255, 0.09);
+    --text-primary: #f5f7ff;
+    --text-secondary: #a6b0c8;
+    --accent-violet: #8065ff;
+    --accent-cyan: #32c8f5;
+    --status-success: #30d6a0;
+    --status-warning: #f4b860;
+    --status-error: #ff647c;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* React Flow theme integration */
+.react-flow__attribution {
+  display: none;
+}
+
+.dark .react-flow__controls button {
+  background-color: #151d35;
+  color: #f5f7ff;
+  border-color: rgba(245, 247, 255, 0.12);
+}
+
+.dark .react-flow__controls button:hover {
+  background-color: #1e294a;
+}

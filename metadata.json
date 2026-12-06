@@ -1,0 +1,6 @@
+{
+  "name": "Learnova",
+  "description": "Learnova — AI Career Intelligence Platform. Learn, practice, verify opportunities, prove skills, and get hired.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

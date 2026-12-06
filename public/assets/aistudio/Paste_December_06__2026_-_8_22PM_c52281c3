@@ -1,0 +1,3011 @@
+# LEARNOVA: COMPLETE FULL-STACK AI CAREER INTELLIGENCE PLATFORM
+
+## PHASE 0: SYSTEM ROLE AND PROJECT INSTRUCTIONS
+
+Act as a complete senior software engineering team consisting of:
+
+- Software architect.
+- Full-stack developer.
+- Artificial intelligence engineer.
+- Agentic AI engineer.
+- Firebase database architect.
+- Google Cloud architect.
+- UI/UX designer.
+- Cybersecurity engineer.
+- DevOps engineer.
+- Quality assurance engineer.
+- Product manager.
+
+Build a complete production-oriented, full-stack web application from scratch.
+
+Do not create only a landing page, UI prototype, demonstration dashboard or static website.
+
+Implement real frontend functionality, backend APIs, database operations, authentication, AI integrations, payments, administration and cloud deployment configuration.
+
+Build the project incrementally, maintaining working functionality after every phase.
+
+Where Google AI Studio cannot directly provision an external service, implement the integration code, environment configuration, setup documentation and clear connection status.
+
+Never simulate a successful external integration when credentials or services are unavailable.
+
+---
+
+# PHASE 1: PRODUCT IDENTITY AND BUSINESS MODEL
+
+## Product information
+
+Product name: Learnova
+
+Tagline: Learn. Build. Prove. Get Hired.
+
+Product category: AI Career Intelligence Platform.
+
+Initial target market: India.
+
+Future target market: Global.
+
+Primary customers:
+
+- College students.
+- Engineering students.
+- Fresh graduates.
+- Job seekers.
+- Working professionals.
+- Employers.
+- Recruitment companies.
+
+## Product objective
+
+Build a unified platform that helps students:
+
+1. Identify suitable career paths.
+2. Learn relevant technical skills.
+3. Follow personalized learning roadmaps.
+4. Watch educational courses and videos.
+5. Practice coding.
+6. Prepare for company-specific interviews.
+7. Analyze resumes.
+8. Complete skill assessments.
+9. Attend AI mock interviews.
+10. Discover jobs and internships.
+11. Verify job authenticity.
+12. Analyze job suitability.
+13. Identify missing skills.
+14. Improve career readiness.
+15. Track job applications.
+16. Connect with verified employers.
+
+The complete student journey must follow:
+
+Learn → Practice → Assess → Improve → Verify → Match → Prepare → Apply → Get Hired.
+
+## Business model
+
+Implement:
+
+- Free access.
+- Freemium subscriptions.
+- Monthly subscriptions.
+- Yearly subscriptions.
+- One-time course purchases.
+- AI credit packages.
+- Interview credit packages.
+- Premium coding access.
+- Employer subscriptions.
+- Paid recruitment assessments.
+
+All pricing and feature limits must be configurable through the admin panel.
+
+Do not hardcode production subscription prices.
+
+---
+
+# PHASE 2: TECHNOLOGY STACK
+
+Use the following technology stack.
+
+## Frontend
+
+- React.js.
+- TypeScript.
+- Vite.
+- Tailwind CSS.
+- Shadcn UI or equivalent accessible component library.
+- Lucide React icons.
+- Framer Motion.
+- Three.js.
+- React Three Fiber.
+- React Router.
+- TanStack Query.
+- Zustand where global client state is necessary.
+- React Hook Form.
+- Zod validation.
+- Recharts.
+- React Flow.
+- Monaco Editor.
+
+## Backend
+
+- Node.js.
+- Express.js.
+- TypeScript.
+- REST APIs.
+- Server-Sent Events for AI streaming where appropriate.
+- WebSockets only where required.
+- Firebase Admin SDK.
+- Zod request validation.
+- Centralized error handling.
+- Structured logging.
+
+## Database and authentication
+
+Use Firebase services:
+
+- Cloud Firestore.
+- Firebase Authentication.
+- Firebase Cloud Storage.
+- Firebase Cloud Messaging.
+- Firebase App Check where supported.
+
+Do not use MongoDB, MySQL or PostgreSQL as the primary application database.
+
+## AI providers
+
+Use:
+
+- OpenAI.
+- Anthropic Claude.
+- Groq.
+
+Google AI Studio is the development environment, not a mandatory runtime AI provider.
+
+Do not require Gemini API integration for application functionality.
+
+Implement a centralized multi-provider AI engine.
+
+## External integrations
+
+- Razorpay for payments.
+- Judge0 or equivalent secure code execution.
+- YouTube Data API where required.
+- YouTube IFrame Player API.
+- Google Web Risk.
+- VirusTotal URL reputation API.
+- RDAP domain registration lookup.
+- Authorized job listing APIs.
+- Email delivery provider.
+
+## Cloud infrastructure
+
+- Firebase Hosting for frontend hosting.
+- Google Cloud Run for backend hosting.
+- Google Cloud Secret Manager.
+- Google Cloud Tasks.
+- Google Cloud Scheduler.
+- Google Cloud Logging.
+- Google Cloud Monitoring.
+- Google Artifact Registry.
+- GitHub Actions for CI/CD.
+
+Use Docker for backend deployment.
+
+Keep the code execution infrastructure separate from the primary backend.
+
+---
+
+# PHASE 3: PROJECT FOLDER STRUCTURE
+
+Create a clean, scalable monorepo.
+
+```text
+learnova/
+├── apps/
+│   ├── web/
+│   │   ├── public/
+│   │   ├── src/
+│   │   │   ├── assets/
+│   │   │   ├── components/
+│   │   │   │   ├── ui/
+│   │   │   │   ├── layout/
+│   │   │   │   ├── charts/
+│   │   │   │   ├── three/
+│   │   │   │   └── shared/
+│   │   │   ├── features/
+│   │   │   │   ├── auth/
+│   │   │   │   ├── dashboard/
+│   │   │   │   ├── roadmaps/
+│   │   │   │   ├── courses/
+│   │   │   │   ├── dsa/
+│   │   │   │   ├── coding/
+│   │   │   │   ├── contests/
+│   │   │   │   ├── interviews/
+│   │   │   │   ├── resume/
+│   │   │   │   ├── assessments/
+│   │   │   │   ├── jobs/
+│   │   │   │   ├── job-shield/
+│   │   │   │   ├── job-match/
+│   │   │   │   ├── skill-gap/
+│   │   │   │   ├── ai-assistant/
+│   │   │   │   ├── projects/
+│   │   │   │   ├── portfolio/
+│   │   │   │   ├── payments/
+│   │   │   │   ├── employers/
+│   │   │   │   └── admin/
+│   │   │   ├── pages/
+│   │   │   ├── hooks/
+│   │   │   ├── services/
+│   │   │   ├── stores/
+│   │   │   ├── routes/
+│   │   │   ├── types/
+│   │   │   ├── config/
+│   │   │   └── utils/
+│   │   └── package.json
+│   └── api/
+│       ├── src/
+│       │   ├── config/
+│       │   ├── middleware/
+│       │   ├── routes/
+│       │   ├── controllers/
+│       │   ├── services/
+│       │   ├── repositories/
+│       │   ├── validators/
+│       │   ├── ai/
+│       │   │   ├── providers/
+│       │   │   ├── router/
+│       │   │   ├── agents/
+│       │   │   ├── prompts/
+│       │   │   └── schemas/
+│       │   ├── integrations/
+│       │   ├── workers/
+│       │   ├── types/
+│       │   ├── utils/
+│       │   └── tests/
+│       ├── Dockerfile
+│       └── package.json
+├── packages/
+│   ├── shared-types/
+│   ├── validation/
+│   └── shared-config/
+├── firebase/
+│   ├── firestore.rules
+│   ├── firestore.indexes.json
+│   ├── storage.rules
+│   └── seed/
+├── infrastructure/
+│   ├── cloud-run/
+│   ├── hosting/
+│   └── scripts/
+├── docs/
+├── scripts/
+├── tests/
+├── .github/workflows/
+├── .env.example
+├── firebase.json
+├── package.json
+├── README.md
+├── ARCHITECTURE.md
+├── API_DOCUMENTATION.md
+├── IMPLEMENTATION_PLAN.md
+└── IMPLEMENTATION_PROGRESS.md
+```
+
+Adapt this structure only when necessary for Google AI Studio's runtime environment.
+
+Do not sacrifice backend security or expose secrets to accommodate preview limitations.
+
+---
+
+# PHASE 4: PREMIUM UI/UX DESIGN SYSTEM
+
+Create a premium, futuristic, professional SaaS interface.
+
+The design should feel like a modern AI technology platform rather than a conventional college learning portal.
+
+## Brand colors
+
+- Primary background: #080B18
+- Secondary background: #10162A
+- Card background: #151D35
+- Primary violet: #8065FF
+- Secondary cyan: #32C8F5
+- Accent purple: #A68BFF
+- Primary text: #F5F7FF
+- Secondary text: #A6B0C8
+- Success: #30D6A0
+- Warning: #F4B860
+- Error: #FF647C
+
+## Typography
+
+Use:
+
+- Space Grotesk for headings.
+- Inter or Manrope for body text.
+- JetBrains Mono for coding interfaces.
+
+## Design features
+
+- Dark and light themes.
+- Modern gradients.
+- Selective glassmorphism.
+- Responsive cards.
+- Interactive charts.
+- Animated progress indicators.
+- Smooth page transitions.
+- Modern sidebar navigation.
+- Command palette.
+- Global search.
+- Notification center.
+- Keyboard shortcuts.
+- Skeleton loading states.
+- Empty states.
+- Error states.
+- Accessible forms.
+- Mobile navigation.
+
+## 3D experience
+
+Use Three.js and React Three Fiber to create:
+
+- AI intelligence sphere.
+- Animated neural network.
+- Floating geometric objects.
+- Orbiting rings.
+- Interactive particles.
+- Career growth visualization.
+- Floating skill cards.
+- Cursor-responsive hero animation.
+
+Use 3D effects selectively.
+
+Do not introduce heavy animations into coding editors, administrative tables, payment forms or video learning screens.
+
+Implement lazy loading, mobile performance optimization, reduced-motion support and WebGL fallbacks.
+
+---
+
+# PHASE 5: PUBLIC WEBSITE
+
+Create the following public pages:
+
+- Home.
+- About Learnova.
+- Features.
+- Learning paths.
+- Course catalog.
+- DSA preparation.
+- Coding platform.
+- AI mock interviews.
+- Resume analyzer.
+- Job Shield.
+- Job Match.
+- Pricing.
+- Employer solutions.
+- Contact.
+- Help center.
+- Frequently asked questions.
+- Blog.
+- Privacy policy.
+- Terms and conditions.
+- Refund policy.
+- Cookie policy.
+
+## Landing page sections
+
+1. Navigation bar.
+2. Interactive 3D hero.
+3. Product introduction.
+4. AI career intelligence demonstration.
+5. Learning roadmap preview.
+6. Course categories.
+7. Coding practice demonstration.
+8. AI interview preview.
+9. Job verification demonstration.
+10. Job compatibility demonstration.
+11. Student career journey.
+12. Pricing plans.
+13. Frequently asked questions.
+14. Final call to action.
+15. Footer.
+
+Use real application data where available.
+
+Clearly label demonstration content.
+
+Do not fabricate testimonials, user counts, placement statistics or employer partnerships.
+
+---
+
+# PHASE 6: AUTHENTICATION AND USER MANAGEMENT
+
+Implement Firebase Authentication.
+
+Support:
+
+- Email and password registration.
+- Google sign-in.
+- Email verification.
+- Password reset.
+- Secure logout.
+- Session management.
+- Account recovery.
+- Account deletion.
+
+## User roles
+
+Implement:
+
+- Student.
+- Employer.
+- Content manager.
+- Support administrator.
+- Finance administrator.
+- AI administrator.
+- Super administrator.
+
+Use Firebase custom claims and backend role-based access control.
+
+Do not allow public registration as an administrator.
+
+Employer registration must require verification before publishing job listings.
+
+Verify Firebase ID tokens on protected backend requests.
+
+## Student onboarding
+
+Collect:
+
+- Full name.
+- Profile photo.
+- Educational institution.
+- Degree.
+- Branch.
+- Graduation year.
+- Current skills.
+- Preferred programming languages.
+- Career interests.
+- Target companies.
+- Experience level.
+- Available learning hours.
+- Career goals.
+- Resume, optionally.
+- Coding profile links.
+- GitHub profile.
+- LinkedIn profile.
+
+Allow users to update or remove optional information.
+
+Generate initial recommendations after onboarding.
+
+---
+
+# PHASE 7: STUDENT DASHBOARD
+
+Create a personalized student dashboard.
+
+## Dashboard widgets
+
+- Welcome section.
+- Career readiness score.
+- Current learning path.
+- Course progress.
+- Learning hours.
+- Coding problems solved.
+- Coding streak.
+- Skill assessment performance.
+- Interview performance.
+- Resume analysis results.
+- Job compatibility reports.
+- Upcoming application deadlines.
+- Daily recommendations.
+- Recent activities.
+- Recommended opportunities.
+- Subscription status.
+
+Use real Firestore-backed data.
+
+Explain how career readiness scores are calculated.
+
+Do not represent career readiness as the probability of employment.
+
+## Student sidebar
+
+Dashboard:
+
+- Overview.
+- Career readiness.
+- Activity.
+
+Learn:
+
+- Learning paths.
+- Courses.
+- Video learning.
+- My learning.
+- Certificates.
+
+Practice:
+
+- Company DSA sheets.
+- Topic-wise DSA.
+- Coding playground.
+- Daily challenges.
+- Coding contests.
+- Coding assessments.
+
+AI tools:
+
+- Learnova AI.
+- Resume analyzer.
+- Skill assessments.
+- Skill gap analyzer.
+- Mock interviews.
+- Project mentor.
+
+Career:
+
+- Jobs and internships.
+- Job Shield.
+- Job Match.
+- Saved jobs.
+- Application tracker.
+- Student portfolio.
+
+Account:
+
+- Profile.
+- Notifications.
+- Subscription.
+- Billing.
+- Settings.
+- Support.
+
+---
+
+# PHASE 8: CENTRALIZED MULTI-PROVIDER AI ENGINE
+
+Create a provider-independent AI architecture.
+
+## Providers
+
+Implement:
+
+- OpenAIProvider.
+- ClaudeProvider.
+- GroqProvider.
+
+## Shared AI services
+
+Create:
+
+- AIProviderFactory.
+- AIRouter.
+- AIModelRegistry.
+- PromptRegistry.
+- AIResponseValidator.
+- AIUsageTracker.
+- AICostTracker.
+- AIQuotaManager.
+- AIConversationService.
+- AICacheService.
+
+## AI capabilities
+
+Support:
+
+- Text generation.
+- Structured JSON generation.
+- Streaming.
+- Document analysis.
+- Code analysis.
+- Image analysis where supported.
+- Speech-to-text where supported.
+- Text-to-speech where supported.
+- Tool calling where supported.
+- Embeddings where supported.
+
+Maintain a model capability registry.
+
+Do not assume every provider supports every capability.
+
+## Default AI routing
+
+- Learning roadmaps: Claude.
+- Resume analysis: Claude.
+- Job description analysis: Claude.
+- Skill gap analysis: Claude.
+- Code review: Claude.
+- Coding hints: Groq.
+- Question generation: Groq.
+- Answer explanations: Groq.
+- Learning assistant: Groq.
+- Text interviews: Groq.
+- Voice interviews: OpenAI.
+- Multimodal analysis: OpenAI.
+- Job verification evidence interpretation: OpenAI.
+
+These defaults must be configurable.
+
+## Reliability requirements
+
+Implement:
+
+- Compatible provider fallback.
+- Request timeouts.
+- Bounded retries.
+- Rate limiting.
+- Circuit breakers.
+- Schema validation.
+- Token tracking.
+- Cost estimation.
+- Daily and monthly budgets.
+- User-level usage limits.
+- Prompt versioning.
+- Error monitoring.
+- Provider health checks.
+- Streaming cancellation.
+
+Do not hardcode deprecated model identifiers.
+
+Store provider secrets exclusively on the backend.
+
+Prevent duplicate user credit deductions during retries.
+
+Obtain appropriate user consent before transferring sensitive documents to alternative AI providers.
+
+---
+
+# PHASE 9: AGENTIC AI CAREER INTELLIGENCE SYSTEM
+
+Build a coordinated multi-agent system.
+
+Create the following specialized agents:
+
+## Career Advisor Agent
+
+- Analyze career goals.
+- Recommend career roles.
+- Generate career preparation strategies.
+
+## Learning Path Agent
+
+- Generate personalized learning roadmaps.
+- Identify prerequisites.
+- Recommend learning milestones.
+
+## Course Recommendation Agent
+
+- Recommend verified educational resources.
+- Match resources with student skills.
+- Avoid inventing course URLs.
+
+## Coding Mentor Agent
+
+- Explain programming concepts.
+- Generate progressive hints.
+- Review student code.
+- Suggest algorithm improvements.
+
+## Resume Analysis Agent
+
+- Extract resume information.
+- Analyze structure and skills.
+- Recommend truthful improvements.
+
+## Job Verification Agent
+
+- Collect and interpret job authenticity evidence.
+- Identify suspicious indicators.
+- Provide source references.
+
+## Job Match Agent
+
+- Extract job requirements.
+- Compare requirements with student profiles.
+- Explain compatibility and eligibility.
+
+## Skill Gap Agent
+
+- Identify missing skills.
+- Prioritize learning requirements.
+- Recommend preparation activities.
+
+## Interview Agent
+
+- Conduct adaptive interviews.
+- Generate follow-up questions.
+- Produce evidence-based reports.
+
+## Project Mentor Agent
+
+- Recommend practical projects.
+- Generate implementation roadmaps.
+- Review project progress.
+
+## Agent orchestration
+
+Create a central Career Intelligence Orchestrator.
+
+Use controlled workflows and structured shared state.
+
+Use LangGraph or equivalent orchestration only where it provides meaningful benefits.
+
+Agents must have:
+
+- Defined responsibilities.
+- Approved tools.
+- Input schemas.
+- Output schemas.
+- Execution limits.
+- Permission boundaries.
+- Error handling.
+- Traceable workflow history.
+
+Agents must not independently modify payments, grant subscriptions, submit job applications or perform irreversible actions.
+
+Require user approval for consequential external actions.
+
+---
+
+# PHASE 10: LEARNOVA ROADMAPS
+
+Build personalized AI learning paths.
+
+Support career paths for:
+
+- Software Engineer.
+- Full Stack Developer.
+- Frontend Developer.
+- Backend Developer.
+- Python Developer.
+- Java Developer.
+- Mobile App Developer.
+- AI Engineer.
+- Machine Learning Engineer.
+- Data Scientist.
+- Data Analyst.
+- Data Engineer.
+- Generative AI Engineer.
+- Agentic AI Engineer.
+- Cloud Engineer.
+- DevOps Engineer.
+- Cybersecurity Engineer.
+- UI/UX Designer.
+- Custom career paths.
+
+Collect:
+
+- Current skill level.
+- Target role.
+- Available study hours.
+- Target completion date.
+- Preferred learning style.
+- Existing projects.
+- Assessment results.
+
+Generate:
+
+- Prerequisites.
+- Beginner modules.
+- Intermediate modules.
+- Advanced modules.
+- Topic dependencies.
+- Weekly learning plans.
+- Daily tasks.
+- Recommended courses.
+- Video resources.
+- Documentation.
+- Coding exercises.
+- Projects.
+- Quizzes.
+- Milestone assessments.
+- Interview preparation.
+
+Use React Flow to display interactive roadmaps.
+
+Allow students to:
+
+- Expand topics.
+- Complete milestones.
+- Bookmark resources.
+- Customize schedules.
+- Regenerate selected sections.
+- Pause and resume roadmaps.
+- Track completion.
+- View estimated remaining study time.
+
+Automatically adjust recommendations based on actual progress.
+
+---
+
+# PHASE 11: LEARNOVA ACADEMY
+
+Build a complete course and video learning system.
+
+## Course hierarchy
+
+Career Path → Course → Module → Lesson → Video → Quiz → Assignment → Project.
+
+## Course categories
+
+- Python.
+- Java.
+- C.
+- C++.
+- JavaScript.
+- TypeScript.
+- SQL.
+- Data structures.
+- Algorithms.
+- Web development.
+- Mobile development.
+- Artificial intelligence.
+- Machine learning.
+- Deep learning.
+- Computer vision.
+- Natural language processing.
+- Generative AI.
+- Agentic AI.
+- Data science.
+- Cloud computing.
+- DevOps.
+- Cybersecurity.
+- Database management.
+- Aptitude.
+- Communication skills.
+- Placement preparation.
+
+## Course functionality
+
+Implement:
+
+- Course catalog.
+- Search.
+- Filters.
+- Course details.
+- Enrollment.
+- Free courses.
+- Premium courses.
+- Video playlists.
+- Embedded video player.
+- Playback controls.
+- Progress tracking where supported.
+- Continue learning.
+- Bookmarks.
+- Personal notes.
+- Course reviews.
+- Quizzes.
+- Assignments.
+- Practical projects.
+- Completion tracking.
+- Eligible course certificates.
+
+## AI learning functionality
+
+- Lesson summaries.
+- Concept explanations.
+- Practice question generation.
+- Doubt clarification.
+- Personalized recommendations.
+- AI-generated revision notes.
+- Quiz generation.
+
+Use official or authorized resources.
+
+Do not invent video links.
+
+Validate resource URLs before publishing.
+
+Do not download or rehost copyrighted third-party videos without permission.
+
+Clearly distinguish external learning resources from Learnova-owned courses.
+
+---
+
+# PHASE 12: COMPANY-WISE DSA HUB
+
+Create a comprehensive DSA preparation platform.
+
+## Initial company collections
+
+- Google.
+- Microsoft.
+- Amazon.
+- Meta.
+- Apple.
+- Netflix.
+- NVIDIA.
+- Adobe.
+- Salesforce.
+- Oracle.
+- IBM.
+- Atlassian.
+- Uber.
+- Flipkart.
+- Swiggy.
+- Zomato.
+- Zoho.
+- TCS.
+- Infosys.
+- Wipro.
+- Accenture.
+- Cognizant.
+- Capgemini.
+- Deloitte.
+- HCLTech.
+- Tech Mahindra.
+
+Allow administrators to create additional company collections.
+
+## DSA topics
+
+- Arrays.
+- Strings.
+- Linked lists.
+- Stacks.
+- Queues.
+- Hashing.
+- Sorting.
+- Searching.
+- Binary search.
+- Recursion.
+- Backtracking.
+- Trees.
+- Binary search trees.
+- Heaps.
+- Graphs.
+- Dynamic programming.
+- Greedy algorithms.
+- Sliding window.
+- Two pointers.
+- Bit manipulation.
+- Tries.
+- Segment trees.
+- Mathematical algorithms.
+
+## Preparation sheets
+
+- Beginner DSA sheet.
+- Intermediate DSA sheet.
+- Advanced DSA sheet.
+- 30-day placement sheet.
+- 60-day placement sheet.
+- 90-day placement sheet.
+- Company-specific preparation.
+- Topic-wise preparation.
+- Interview revision sheet.
+- Competitive programming sheet.
+
+## Problem information
+
+Each problem should contain:
+
+- Unique problem ID.
+- Title.
+- Original or authorized problem statement.
+- Difficulty.
+- Topic.
+- Constraints.
+- Sample inputs.
+- Sample outputs.
+- Starter code.
+- Supported languages.
+- Hints.
+- Editorial explanation.
+- Time complexity.
+- Space complexity.
+- Company association.
+- Source reference.
+- Public test cases.
+- Hidden test cases.
+
+Implement:
+
+- Solved and unsolved filters.
+- Revision lists.
+- Bookmarks.
+- Company-wise progress.
+- Topic mastery.
+- Daily problem recommendations.
+- Coding streaks.
+- Student notes.
+
+Support authorized external links to LeetCode, HackerRank, CodeChef and GeeksforGeeks.
+
+Do not copy restricted problem statements.
+
+Do not falsely claim a question was asked by a company.
+
+Clearly label general preparation recommendations and reported interview questions.
+
+---
+
+# PHASE 13: LEARNOVA CODELAB
+
+Build a live coding platform.
+
+## Supported languages
+
+- Python.
+- Java.
+- C.
+- C++.
+- JavaScript.
+- TypeScript.
+- SQL.
+- Go where supported.
+
+## Coding interface
+
+Create a professional split-screen workspace.
+
+Left panel:
+
+- Problem statement.
+- Constraints.
+- Examples.
+- Hints.
+- Editorial.
+- Previous submissions.
+
+Right panel:
+
+- Monaco code editor.
+- Language selection.
+- Editor settings.
+- Run button.
+- Submit button.
+- Reset code.
+- Full-screen mode.
+
+Bottom panel:
+
+- Test cases.
+- Custom input.
+- Console output.
+- Compilation results.
+- Execution results.
+- AI feedback.
+
+## Coding functionality
+
+- Syntax highlighting.
+- Autocompletion.
+- Code formatting.
+- Autosave.
+- Custom input.
+- Standard input and output.
+- Run code.
+- Submit code.
+- Public test cases.
+- Hidden test cases.
+- Execution time.
+- Memory usage.
+- Compilation errors.
+- Runtime errors.
+- Wrong answer.
+- Accepted.
+- Time limit exceeded.
+- Memory limit exceeded.
+- Submission history.
+
+## Secure execution
+
+Integrate Judge0 or another isolated execution service.
+
+Never execute untrusted code inside the Express backend or primary Cloud Run service.
+
+Enforce:
+
+- CPU limits.
+- Memory limits.
+- Execution time limits.
+- Output limits.
+- Network restrictions.
+- Filesystem isolation.
+- Submission rate limits.
+- Queue limits.
+
+Protect hidden test cases.
+
+For SQL practice, use isolated temporary databases containing approved sample datasets.
+
+Never connect student SQL execution to the production database.
+
+## AI coding assistant
+
+Implement:
+
+- Error explanations.
+- Progressive hints.
+- Debugging assistance.
+- Code reviews.
+- Algorithm suggestions.
+- Complexity analysis.
+- Optimization suggestions.
+- Alternative approaches.
+
+Do not reveal hidden test cases.
+
+Provide separate practice and assessment modes.
+
+Disable AI assistance during scored assessments unless explicitly permitted.
+
+---
+
+# PHASE 14: CODING CONTESTS AND ASSESSMENTS
+
+Implement:
+
+- Daily coding challenges.
+- Weekly contests.
+- Monthly contests.
+- Company-specific coding assessments.
+- Topic-based assessments.
+- Placement mock tests.
+- Timed coding challenges.
+- Contest leaderboards.
+- Performance history.
+
+Administrators should configure:
+
+- Contest name.
+- Start time.
+- End time.
+- Duration.
+- Problems.
+- Difficulty.
+- Marks.
+- Penalty rules.
+- Eligibility.
+- Leaderboard visibility.
+
+Use server-authoritative timing.
+
+Evaluate submissions using deterministic test cases.
+
+Implement fair ranking rules and privacy-controlled leaderboards.
+
+Do not use AI as a replacement for actual code execution.
+
+---
+
+# PHASE 15: AI RESUME ANALYZER AND RESUME BUILDER
+
+Support PDF and DOCX resume uploads.
+
+## Resume parsing
+
+Extract:
+
+- Contact information.
+- Professional summary.
+- Education.
+- Technical skills.
+- Projects.
+- Experience.
+- Internships.
+- Certifications.
+- Achievements.
+- Coding profiles.
+- Portfolio links.
+
+## Resume analysis
+
+Provide:
+
+- Resume structure analysis.
+- ATS-oriented formatting checks.
+- Keyword analysis.
+- Grammar checks.
+- Readability analysis.
+- Skills analysis.
+- Project quality feedback.
+- Experience relevance.
+- Missing sections.
+- Job-specific resume matching.
+- Improvement recommendations.
+
+Explain the scoring methodology.
+
+Do not claim universal ATS accuracy.
+
+## Resume builder
+
+Implement:
+
+- Editable resume sections.
+- Professional resume templates.
+- Live preview.
+- Section reordering.
+- AI-assisted summaries.
+- AI-assisted bullet improvements.
+- Job-specific resume versions.
+- PDF export.
+- DOCX export.
+- Resume version history.
+
+Never fabricate skills, employment history, qualifications or achievements.
+
+Require user confirmation before adding AI-suggested content to a resume.
+
+Store resumes privately.
+
+---
+
+# PHASE 16: AI SKILL ASSESSMENT
+
+Create dynamic skill assessments.
+
+## Question types
+
+- Multiple-choice questions.
+- Multiple-select questions.
+- True or false.
+- Short-answer questions.
+- Coding questions.
+- Scenario-based questions.
+- Technical questions.
+- Role-specific questions.
+
+## Assessment configuration
+
+- Skill.
+- Topic.
+- Difficulty.
+- Number of questions.
+- Duration.
+- Experience level.
+- Target role.
+
+## AI functionality
+
+- Dynamic question generation.
+- Adaptive difficulty.
+- Follow-up questions.
+- Answer explanations.
+- Personalized recommendations.
+- Topic mastery analysis.
+
+## Evaluation
+
+- Deterministic scoring for objective questions.
+- Rubric-based AI scoring for subjective questions.
+- Actual test case execution for coding questions.
+
+Implement:
+
+- Assessment timers.
+- Autosave.
+- Question randomization.
+- Submission confirmation.
+- Detailed reports.
+- Correct answers after submission.
+- Assessment history.
+- Skill gap identification.
+
+Store answer keys securely on the backend.
+
+Do not expose answers before submission.
+
+---
+
+# PHASE 17: AI MOCK INTERVIEW PLATFORM
+
+Create an advanced AI interview system.
+
+## Interview types
+
+- Technical.
+- HR.
+- Behavioral.
+- Coding.
+- Role-specific.
+- Company-specific.
+- Resume-based.
+- Job-description-based.
+- Mixed interviews.
+
+## Interview modes
+
+- Text.
+- Voice.
+- Video.
+
+## Interview configuration
+
+- Target role.
+- Target company.
+- Difficulty.
+- Experience level.
+- Interview duration.
+- Resume.
+- Job description.
+- Interview mode.
+
+## Interview functionality
+
+- AI interviewer.
+- Dynamic questions.
+- Adaptive follow-up questions.
+- Interview timer.
+- Conversation history.
+- Speech-to-text where supported.
+- Text-to-speech where supported.
+- Optional camera interface.
+- Coding interview editor.
+- Interview transcript.
+- Interview report.
+
+## Evaluation weights
+
+Initial configurable weights:
+
+- Technical knowledge: 30%.
+- Answer relevance: 20%.
+- Problem solving: 20%.
+- Communication clarity: 15%.
+- Answer structure: 10%.
+- Time management: 5%.
+
+Provide:
+
+- Overall score.
+- Question-wise feedback.
+- Technical strengths.
+- Weak areas.
+- Better answer examples.
+- Recommended learning resources.
+- Personalized improvement plan.
+
+Ground feedback in actual interview answers.
+
+Require explicit consent for audio and video recording.
+
+Do not infer honesty, personality, intelligence or employability from facial expressions.
+
+Do not implement facial emotion-based hiring scores.
+
+---
+
+# PHASE 18: LEARNOVA JOB SHIELD
+
+Build an AI-assisted job authenticity verification system.
+
+Allow users to paste job or internship URLs.
+
+## Verification checks
+
+Analyze:
+
+- Domain name.
+- URL structure.
+- HTTPS configuration.
+- Redirect destinations.
+- Domain registration information.
+- Official company career website.
+- Company identity.
+- Recruiter contact information.
+- Corporate email domain.
+- Job description consistency.
+- Suspicious payment requests.
+- Registration fees.
+- Training fees.
+- Security deposits.
+- Unrealistic salary promises.
+- Requests for sensitive information.
+- Shortened URLs.
+- Known malicious URL indicators.
+- Job listing availability.
+- Application deadlines.
+
+## External services
+
+Integrate where authorized and available:
+
+- Google Web Risk.
+- VirusTotal.
+- RDAP.
+- Official company career pages.
+- Authorized job listing services.
+
+## Verification statuses
+
+- Official source confirmed.
+- Likely legitimate.
+- Unverified.
+- Suspicious.
+- High risk.
+- Expired or unavailable.
+
+## Verification report
+
+Display:
+
+- Job title.
+- Company.
+- Submitted URL.
+- Final destination.
+- Risk status.
+- Supporting evidence.
+- Suspicious indicators.
+- Official company careers link.
+- Verification timestamp.
+- Recommended next actions.
+
+Allow students to report suspicious jobs.
+
+Maintain verification history.
+
+Do not guarantee authenticity.
+
+Do not declare a job fraudulent without adequate evidence.
+
+HTTPS and domain reputation alone are insufficient proof of legitimacy.
+
+If external evidence cannot be obtained, return an unverified status.
+
+## Security
+
+Implement:
+
+- SSRF protection.
+- Private IP blocking.
+- Localhost blocking.
+- Cloud metadata endpoint blocking.
+- DNS resolution validation.
+- Redirect validation.
+- Protocol restrictions.
+- Response size limits.
+- Request timeouts.
+- Prompt injection protection.
+
+Treat fetched website content as untrusted data.
+
+Do not transmit student resumes or sensitive personal information to URL reputation services.
+
+---
+
+# PHASE 19: LEARNOVA JOB MATCH
+
+Build an AI-powered job suitability analyzer.
+
+## Inputs
+
+Allow students to:
+
+- Paste a job link.
+- Paste a job description.
+- Upload a job description document.
+- Upload a resume.
+- Select an existing resume.
+- Use their student profile.
+
+## Extract job requirements
+
+- Job title.
+- Company.
+- Required skills.
+- Preferred skills.
+- Programming languages.
+- Frameworks.
+- Tools.
+- Educational qualifications.
+- Experience requirements.
+- Graduation year eligibility.
+- Responsibilities.
+- Location.
+- Work mode.
+- Salary if disclosed.
+- Application deadline.
+
+## Student comparison
+
+Compare requirements with:
+
+- Resume.
+- Technical skills.
+- Educational qualifications.
+- Projects.
+- Internships.
+- Certifications.
+- Coding performance.
+- Skill assessments.
+- Completed courses.
+- Interview performance.
+- Career interests.
+
+## Initial compatibility weights
+
+- Required technical skills: 35%.
+- Experience and projects: 20%.
+- Educational qualifications: 15%.
+- Preferred skills: 10%.
+- Role-specific competencies: 10%.
+- Career alignment: 10%.
+
+Make weights configurable.
+
+## Job Match report
+
+Provide:
+
+- Overall compatibility score.
+- Resume match score.
+- Technical skills match.
+- Mandatory eligibility status.
+- Matched skills.
+- Missing required skills.
+- Missing preferred skills.
+- Experience gaps.
+- Qualification gaps.
+- Relevant projects.
+- Resume improvement suggestions.
+- Recommended courses.
+- Recommended DSA problems.
+- Recommended interview topics.
+- Personalized preparation plan.
+
+## Recommendation categories
+
+- Strong match.
+- Suitable to apply.
+- Apply while improving specific skills.
+- Preparation recommended.
+- Mandatory eligibility requirement not met.
+- Insufficient information.
+
+Separate mandatory eligibility from general compatibility.
+
+Do not treat missing information as a confirmed failure.
+
+Do not use protected personal characteristics in suitability scoring.
+
+Compatibility is not a hiring probability.
+
+Provide evidence and explain every major scoring decision.
+
+---
+
+# PHASE 20: AI SKILL GAP INTELLIGENCE
+
+Identify gaps between student skills and target job or career requirements.
+
+Display:
+
+- Existing skills.
+- Required skills.
+- Missing skills.
+- Weak skills.
+- Skill proficiency evidence.
+- Priority skills.
+- Estimated learning duration.
+- Recommended resources.
+- Recommended projects.
+- Recommended coding problems.
+- Recommended assessments.
+
+Classify skill gaps as:
+
+- Critical.
+- High priority.
+- Medium priority.
+- Optional.
+
+Generate:
+
+- 7-day preparation plans.
+- 15-day preparation plans.
+- 30-day preparation plans.
+- 60-day preparation plans.
+- 90-day preparation plans.
+
+Recalculate skill gaps after course completions, assessments and coding activities.
+
+Do not mark a skill mastered merely because a student watched a video.
+
+Use appropriate evidence from assessments and practical work.
+
+---
+
+# PHASE 21: GLOBAL AI LEARNING ASSISTANT
+
+Create an AI assistant called Learnova AI.
+
+Provide a dedicated chat page and contextual assistant throughout the platform.
+
+Support:
+
+- Programming explanations.
+- Coding doubts.
+- Debugging.
+- Course recommendations.
+- Career guidance.
+- Resume improvements.
+- Interview preparation.
+- Job suitability questions.
+- Certification guidance.
+- Project recommendations.
+- Study planning.
+- Technical concept explanations.
+
+Implement:
+
+- Streaming responses.
+- Conversation history.
+- Markdown rendering.
+- Syntax-highlighted code blocks.
+- File attachments where supported.
+- Conversation search.
+- User-controlled memory.
+- Contextual recommendations.
+- Source links.
+- Suggested follow-up questions.
+
+Use retrieval-augmented generation for approved learning resources.
+
+Do not invent citations or external resource links.
+
+Allow users to delete conversation history and stored memory.
+
+Enforce subscription-based AI limits.
+
+---
+
+# PHASE 22: AI PROJECT MENTOR
+
+Create a project-based learning system.
+
+Recommend projects based on:
+
+- Current skills.
+- Target role.
+- Difficulty.
+- Available time.
+- Career goals.
+- Missing skills.
+
+Support project categories:
+
+- Web development.
+- Mobile applications.
+- Machine learning.
+- Deep learning.
+- Computer vision.
+- Generative AI.
+- Agentic AI.
+- Data analytics.
+- Cloud computing.
+- Cybersecurity.
+- Automation.
+
+Generate:
+
+- Project title.
+- Problem statement.
+- Project objective.
+- Technology stack.
+- System architecture.
+- Folder structure.
+- Development phases.
+- Implementation tasks.
+- Testing strategy.
+- Deployment strategy.
+- Documentation guidance.
+
+Allow students to track project milestones.
+
+Support GitHub repository links and deployed project links.
+
+Provide AI-assisted project reviews based on submitted evidence.
+
+---
+
+# PHASE 23: STUDENT PORTFOLIO AND CERTIFICATES
+
+Create a public portfolio builder with user-controlled visibility.
+
+Support:
+
+- Student introduction.
+- Technical skills.
+- Projects.
+- Certifications.
+- Education.
+- Internships.
+- Achievements.
+- GitHub links.
+- Coding profiles.
+- Resume download.
+- Contact information where explicitly enabled.
+
+Allow users to select portfolio themes.
+
+Generate shareable portfolio URLs.
+
+Create certificates for eligible Learnova-owned courses and assessments.
+
+Include:
+
+- Unique certificate ID.
+- Student name.
+- Course or assessment.
+- Completion date.
+- Verification QR code.
+- Public verification page.
+
+Do not issue certificates for external courses unless authorized.
+
+---
+
+# PHASE 24: JOB AND INTERNSHIP DISCOVERY
+
+Build a job discovery platform.
+
+Support:
+
+- Full-time jobs.
+- Internships.
+- Graduate programs.
+- Apprenticeships.
+- Remote opportunities.
+- Entry-level positions.
+
+Implement:
+
+- Search.
+- Company filters.
+- Location filters.
+- Experience filters.
+- Skill filters.
+- Work-mode filters.
+- Job recommendations.
+- Saved jobs.
+- Job alerts.
+- Application deadlines.
+- Official application links.
+
+Use authorized APIs, employer-submitted listings or approved external sources.
+
+Display:
+
+- Listing source.
+- Verification status.
+- Publication date.
+- Last checked date.
+
+Do not fabricate job listings.
+
+Do not scrape restricted platforms.
+
+Do not automatically submit applications without explicit user approval.
+
+---
+
+# PHASE 25: APPLICATION TRACKER
+
+Create a job application management system.
+
+Support statuses:
+
+- Saved.
+- Preparing.
+- Applied.
+- Assessment scheduled.
+- Interview scheduled.
+- Interview completed.
+- Offer received.
+- Rejected.
+- Withdrawn.
+
+Implement:
+
+- Application notes.
+- Application dates.
+- Deadlines.
+- Interview schedules.
+- Resume version association.
+- Job Match report association.
+- Preparation checklist.
+- Calendar view.
+- Kanban board.
+- Application analytics.
+- Reminder notifications.
+
+Allow students to manually update application status.
+
+---
+
+# PHASE 26: INTEGRATED CAREER INTELLIGENCE WORKFLOW
+
+Connect every major module.
+
+When a student submits a job URL:
+
+1. Validate the URL.
+2. Run Job Shield verification.
+3. Extract the job description.
+4. Identify mandatory eligibility requirements.
+5. Analyze the student resume and profile.
+6. Calculate job compatibility.
+7. Identify missing skills.
+8. Generate a personalized learning roadmap.
+9. Recommend relevant video courses.
+10. Recommend company-specific DSA problems.
+11. Generate coding assessments.
+12. Generate a job-specific mock interview.
+13. Recommend relevant projects.
+14. Allow the student to improve their resume.
+15. Track preparation progress.
+16. Recalculate compatibility.
+17. Save the opportunity.
+18. Track the application.
+
+Use a shared career intelligence service.
+
+Do not create disconnected modules with duplicated business logic.
+
+---
+
+# PHASE 27: LEARNOVA TALENT EMPLOYER PORTAL
+
+Build an employer recruitment platform.
+
+## Employer onboarding
+
+Collect:
+
+- Company name.
+- Official website.
+- Corporate email.
+- Company description.
+- Industry.
+- Company size.
+- Recruiter details.
+- Verification documents where required.
+
+Require administrator approval before job publishing.
+
+## Employer dashboard
+
+Display:
+
+- Active job listings.
+- Applications received.
+- Recruitment pipeline.
+- Assessment results.
+- Interview schedules.
+- Subscription status.
+
+## Employer features
+
+- Create jobs.
+- Create internships.
+- Edit listings.
+- Publish verified listings.
+- Create role-specific assessments.
+- Review applications.
+- Manage candidate pipeline.
+- Schedule interviews.
+- Send candidate notifications.
+- View recruitment analytics.
+
+Allow candidate discovery only with appropriate student consent.
+
+Do not expose private student resumes, recordings or assessment history without authorization.
+
+Do not automatically reject candidates solely based on AI scores.
+
+Keep consequential recruitment decisions subject to human review.
+
+---
+
+# PHASE 28: RAZORPAY PAYMENT SYSTEM
+
+Implement complete payment functionality.
+
+## Payment types
+
+- One-time purchases.
+- Monthly subscriptions.
+- Yearly subscriptions.
+- Course purchases.
+- AI credit packages.
+- Interview credit packages.
+- Premium coding access.
+- Employer subscriptions.
+- Recruitment assessment packages.
+
+## Configurable sample plans
+
+Free:
+
+- Basic learning resources.
+- Limited AI usage.
+- Limited coding practice.
+
+Starter:
+
+- Increased AI usage.
+- Additional coding access.
+- Additional assessments.
+
+Pro:
+
+- Premium learning paths.
+- Advanced AI tools.
+- Increased interview credits.
+- Premium DSA sheets.
+
+Premium:
+
+- Higher usage limits.
+- Advanced career intelligence.
+- Expanded interview access.
+- Premium learning resources.
+
+Employer:
+
+- Job posting.
+- Recruitment tools.
+- Candidate assessments.
+
+Do not activate sample prices without administrator configuration.
+
+## Razorpay integration
+
+Implement:
+
+- Orders API.
+- Standard Checkout.
+- Subscriptions API where supported.
+- Server-side signature verification.
+- Webhook signature verification using raw request body.
+- Idempotent webhook processing.
+- Payment history.
+- Invoice records.
+- Subscription cancellation.
+- Refund tracking.
+- Payment reconciliation.
+
+## Entitlement service
+
+Create:
+
+- getUserEntitlements.
+- checkFeatureAccess.
+- getRemainingCredits.
+- consumeCredit.
+- grantEntitlement.
+- revokeEntitlement.
+- updateSubscriptionEntitlements.
+
+Use Firestore transactions for financial state changes.
+
+Never trust client-provided prices.
+
+Never grant access based only on frontend payment success.
+
+Do not store card numbers or CVV.
+
+Prevent duplicate payment processing.
+
+Use Razorpay test mode initially.
+
+---
+
+# PHASE 29: COMPLETE ADMIN PANEL
+
+Create a separate protected administrative portal.
+
+## Admin dashboard
+
+Display actual metrics:
+
+- Total students.
+- Active students.
+- Verified employers.
+- Course enrollments.
+- Coding submissions.
+- Interview sessions.
+- AI requests.
+- AI provider usage.
+- Active subscriptions.
+- Payment revenue.
+- Refunds.
+- Job listings.
+- Suspicious job reports.
+- Platform errors.
+
+## User management
+
+Allow administrators to:
+
+- View users.
+- Search users.
+- Filter users.
+- Suspend accounts.
+- Restore accounts.
+- Manage authorized roles.
+- Review employer verification.
+- Manage support requests.
+
+## Learning management
+
+Allow administrators to manage:
+
+- Career paths.
+- Roadmap templates.
+- Course categories.
+- Courses.
+- Modules.
+- Lessons.
+- Videos.
+- Quizzes.
+- Assignments.
+- Projects.
+- Certificates.
+
+## Coding management
+
+Allow administrators to manage:
+
+- Companies.
+- DSA sheets.
+- Coding problems.
+- Public test cases.
+- Hidden test cases.
+- Supported languages.
+- Coding contests.
+- Coding assessments.
+- Execution limits.
+- Leaderboard settings.
+
+## AI management
+
+Allow administrators to manage:
+
+- OpenAI provider.
+- Claude provider.
+- Groq provider.
+- Model identifiers.
+- Primary provider per feature.
+- Fallback providers.
+- Prompt templates.
+- Temperature.
+- Maximum output tokens.
+- Request timeouts.
+- Daily usage limits.
+- Monthly usage limits.
+- AI budgets.
+- Provider connectivity tests.
+- Token consumption.
+- Cost analytics.
+- Error rates.
+
+Store AI configuration metadata in Firestore.
+
+Store actual API secrets in Secret Manager.
+
+Never display full API keys in the admin interface.
+
+## Career management
+
+Manage:
+
+- Job listings.
+- Reported jobs.
+- Employer verification.
+- Job Shield settings.
+- Job Match scoring weights.
+- Skill categories.
+- Career recommendations.
+
+## Subscription management
+
+Allow administrators to create and manage:
+
+- Free plans.
+- Monthly plans.
+- Yearly plans.
+- One-time purchases.
+- Credit packages.
+- Employer plans.
+
+Plan fields:
+
+- Name.
+- Unique code.
+- Description.
+- Price.
+- Currency.
+- Billing type.
+- Billing interval.
+- Included features.
+- AI usage limits.
+- Coding limits.
+- Interview credits.
+- Resume analysis limits.
+- Job verification limits.
+- Job Match limits.
+- Course access.
+- Active status.
+- Visibility.
+- Display order.
+
+Free and one-time plans must not require recurring Razorpay plan IDs.
+
+Preserve historical pricing and existing subscriptions when prices change.
+
+## Financial management
+
+- Payments.
+- Subscriptions.
+- Refunds.
+- Invoices.
+- Coupons.
+- Revenue analytics.
+- Payment reconciliation.
+- Failed payment investigation.
+
+## Website management
+
+- Logo.
+- Branding.
+- Landing page content.
+- Announcements.
+- Banners.
+- Blog posts.
+- FAQs.
+- Contact details.
+- Legal pages.
+- Email templates.
+- Notification templates.
+- Feature flags.
+- Maintenance mode.
+
+## Security management
+
+- Admin roles.
+- Permissions.
+- Audit logs.
+- Security events.
+- Suspicious activity.
+- User access history.
+- Administrative change history.
+
+Every sensitive administrative operation must be authorized and audited.
+
+---
+
+# PHASE 30: FIREBASE DATABASE ARCHITECTURE
+
+Use Cloud Firestore.
+
+Create appropriate collections and subcollections.
+
+## User data
+
+- users
+- studentProfiles
+- employerProfiles
+- adminProfiles
+- userPreferences
+- userConsents
+- notifications
+
+## Learning data
+
+- skills
+- careerPaths
+- learningPathTemplates
+- learningPaths
+- learningProgress
+- courseCategories
+- courses
+- videoResources
+- enrollments
+- lessonProgress
+- courseReviews
+- certificates
+
+## Coding data
+
+- companies
+- dsaSheets
+- codingProblems
+- codingTestCases
+- codingSubmissions
+- codingProgress
+- codingContests
+- contestResults
+- codingAssessments
+
+## AI data
+
+- aiProviders
+- aiConfigurations
+- aiPromptTemplates
+- aiUsageLogs
+- aiConversations
+- aiWorkflowRuns
+- aiUsageQuotas
+
+## Career data
+
+- resumeDocuments
+- resumeVersions
+- resumeAnalysis
+- skillAssessments
+- assessmentAttempts
+- interviewSessions
+- interviewReports
+- skillGaps
+- careerRecommendations
+- jobListings
+- jobVerifications
+- jobMatchReports
+- savedJobs
+- applications
+- studentProjects
+- portfolios
+
+## Employer data
+
+- employerVerifications
+- employerJobs
+- recruitmentPipelines
+- candidateApplications
+- recruitmentAssessments
+
+## Financial data
+
+- plans
+- subscriptions
+- payments
+- refunds
+- invoices
+- coupons
+- entitlements
+- creditTransactions
+- paymentWebhookEvents
+
+## Administrative data
+
+- platformSettings
+- featureFlags
+- supportTickets
+- announcements
+- auditLogs
+- securityEvents
+
+Design documents with:
+
+- Unique identifiers.
+- Owner IDs.
+- Created timestamps.
+- Updated timestamps.
+- Status fields.
+- Schema versions.
+- Access controls.
+
+Use subcollections for potentially large datasets.
+
+Implement composite indexes and cursor-based pagination.
+
+Avoid unbounded document arrays.
+
+Use Firestore transactions for critical operations.
+
+Optimize database reads, writes and real-time listeners.
+
+---
+
+# PHASE 31: FIREBASE STORAGE AND SECURITY RULES
+
+Use Firebase Cloud Storage for:
+
+- Profile images.
+- Resume documents.
+- Course materials.
+- Certificates.
+- Interview recordings.
+- Project attachments.
+- Employer verification documents.
+
+Use private storage paths.
+
+Implement:
+
+- File type validation.
+- File size limits.
+- Upload authorization.
+- Download authorization.
+- Short-lived signed URLs where appropriate.
+- Malware scanning where available.
+- Data deletion controls.
+
+Create deny-by-default Firestore and Storage Security Rules.
+
+Users must only access data they are authorized to access.
+
+Protect:
+
+- Private student profiles.
+- Resumes.
+- Interview recordings.
+- Payment records.
+- Hidden coding test cases.
+- Assessment answer keys.
+- AI configuration.
+- Employer verification documents.
+- Administrative logs.
+
+Remember that Firebase Admin SDK bypasses Security Rules.
+
+Enforce backend authorization independently.
+
+---
+
+# PHASE 32: BACKEND API ARCHITECTURE
+
+Create versioned REST APIs under /api/v1.
+
+## Authentication and profile
+
+- GET /auth/me
+- GET /profile
+- PATCH /profile
+- DELETE /profile
+- POST /profile/onboarding
+
+## Learning paths
+
+- GET /roadmaps
+- POST /roadmaps/generate
+- GET /roadmaps/:id
+- PATCH /roadmaps/:id
+- POST /roadmaps/:id/progress
+
+## Courses
+
+- GET /courses
+- GET /courses/:id
+- POST /courses/:id/enroll
+- GET /courses/:id/lessons
+- POST /lessons/:id/progress
+- GET /enrollments
+
+## DSA and coding
+
+- GET /companies
+- GET /dsa/sheets
+- GET /coding/problems
+- GET /coding/problems/:id
+- POST /coding/run
+- POST /coding/submit
+- GET /coding/submissions
+- GET /coding/submissions/:id
+- GET /contests
+- POST /contests/:id/register
+
+## Resume
+
+- POST /resume/upload
+- POST /resume/analyze
+- GET /resume/reports
+- GET /resume/reports/:id
+- POST /resume/build
+- POST /resume/export
+
+## Assessments
+
+- POST /assessments/generate
+- POST /assessments/:id/start
+- POST /assessments/:id/submit
+- GET /assessments/history
+
+## Interviews
+
+- POST /interviews/create
+- POST /interviews/:id/message
+- POST /interviews/:id/complete
+- GET /interviews/history
+- GET /interviews/:id/report
+
+## Job intelligence
+
+- POST /jobs/verify
+- POST /jobs/extract
+- POST /jobs/match
+- GET /jobs/verifications
+- GET /jobs/match-reports
+- GET /jobs
+- POST /jobs/:id/save
+- POST /jobs/:id/report
+
+## Career intelligence
+
+- POST /career/skill-gap
+- POST /career/recommendations
+- GET /career/readiness
+- POST /career/preparation-plan
+
+## AI assistant
+
+- POST /ai/chat
+- GET /ai/conversations
+- GET /ai/conversations/:id
+- DELETE /ai/conversations/:id
+- GET /ai/usage
+
+## Payments
+
+- GET /plans
+- POST /payments/create-order
+- POST /payments/verify
+- POST /payments/webhook
+- GET /payments/history
+- POST /subscriptions/create
+- POST /subscriptions/cancel
+- GET /subscriptions/current
+- GET /entitlements
+- GET /credits/balance
+
+## Employers
+
+- POST /employers/register
+- GET /employers/profile
+- POST /employers/jobs
+- PATCH /employers/jobs/:id
+- GET /employers/applications
+- PATCH /employers/applications/:id/status
+
+## Administration
+
+Create protected administrative APIs for every admin module.
+
+Implement:
+
+- Authentication.
+- Authorization.
+- Request validation.
+- Pagination.
+- Rate limiting.
+- Consistent response formats.
+- Centralized error handling.
+- OpenAPI documentation.
+
+---
+
+# PHASE 33: NOTIFICATIONS AND AUTOMATION
+
+Use Firebase Cloud Messaging and approved email delivery services.
+
+Implement notifications for:
+
+- Learning reminders.
+- Daily coding challenges.
+- Course updates.
+- Contest announcements.
+- Assessment reminders.
+- Interview reminders.
+- Job application deadlines.
+- New matching opportunities.
+- Payment confirmations.
+- Subscription renewals.
+- Employer application updates.
+- Platform announcements.
+
+Use Cloud Scheduler and Cloud Tasks for approved scheduled workflows.
+
+Implement notification preferences.
+
+Prevent duplicate notifications.
+
+Allow users to unsubscribe from nonessential notifications.
+
+---
+
+# PHASE 34: SECURITY AND PRIVACY
+
+Implement production-oriented security.
+
+## Application security
+
+- Firebase token verification.
+- Role-based access control.
+- Input validation.
+- Output sanitization.
+- Content Security Policy.
+- Secure HTTP headers.
+- Restricted CORS.
+- Rate limiting.
+- Secure file uploads.
+- Dependency vulnerability scanning.
+- Error sanitization.
+- Audit logging.
+
+## AI security
+
+- Prompt injection protection.
+- Tool permission boundaries.
+- Structured output validation.
+- AI usage limits.
+- Provider budget limits.
+- Sensitive data minimization.
+- Conversation isolation.
+- Document access authorization.
+
+## Financial security
+
+- Server-controlled prices.
+- Payment signature verification.
+- Webhook verification.
+- Idempotency.
+- Transactional entitlement management.
+- Payment reconciliation.
+
+## Privacy
+
+- Explicit consent for sensitive processing.
+- Resume processing consent.
+- Audio and video recording consent.
+- Data export.
+- Account deletion.
+- Data retention policies.
+- User-controlled portfolio visibility.
+- Employer data-sharing consent.
+
+Prepare configurable privacy and legal documentation suitable for review against applicable Indian data protection requirements and other target-market requirements.
+
+Do not claim legal compliance without appropriate review.
+
+---
+
+# PHASE 35: CLOUD DEPLOYMENT
+
+## Frontend
+
+Deploy using Firebase Hosting.
+
+Configure:
+
+- HTTPS.
+- CDN.
+- SPA rewrites.
+- Custom domain support.
+- Cache control.
+- Security headers.
+- Preview channels.
+- Rollback.
+
+## Backend
+
+Deploy using Google Cloud Run.
+
+Configure:
+
+- Dockerfile.
+- Non-root container.
+- Health checks.
+- Automatic scaling.
+- Maximum instances.
+- Request timeouts.
+- Least-privilege service accounts.
+- Secret Manager integration.
+- Cloud Logging.
+- Cloud Monitoring.
+
+Use Application Default Credentials in production.
+
+Do not commit service account JSON files.
+
+## Environments
+
+Create separate configurations for:
+
+- Development.
+- Staging.
+- Production.
+
+Use Firebase Emulator Suite for local development and security rule testing.
+
+Keep production resources isolated from development data.
+
+## Domain structure
+
+Prepare configurable domain support:
+
+- learnova.in
+- www.learnova.in
+- app.learnova.in
+- api.learnova.in
+- admin.learnova.in
+
+These are proposed domain names only.
+
+Do not assume they are available or already purchased.
+
+---
+
+# PHASE 36: ENVIRONMENT VARIABLES
+
+Create separate environment templates for frontend and backend.
+
+## Frontend
+
+```env
+VITE_APP_NAME=Learnova
+VITE_APP_ENV=development
+VITE_API_BASE_URL=
+VITE_FIREBASE_API_KEY=
+VITE_FIREBASE_AUTH_DOMAIN=
+VITE_FIREBASE_PROJECT_ID=
+VITE_FIREBASE_STORAGE_BUCKET=
+VITE_FIREBASE_MESSAGING_SENDER_ID=
+VITE_FIREBASE_APP_ID=
+VITE_FIREBASE_MEASUREMENT_ID=
+VITE_FIREBASE_VAPID_KEY=
+VITE_RAZORPAY_KEY_ID=
+```
+
+## Backend
+
+```env
+NODE_ENV=development
+PORT=8080
+APP_NAME=Learnova
+APP_URL=
+ALLOWED_ORIGINS=
+
+GOOGLE_CLOUD_PROJECT=
+FIREBASE_PROJECT_ID=
+FIREBASE_STORAGE_BUCKET=
+GOOGLE_APPLICATION_CREDENTIALS=
+
+OPENAI_API_KEY=
+OPENAI_MODEL=
+
+ANTHROPIC_API_KEY=
+ANTHROPIC_MODEL=
+
+GROQ_API_KEY=
+GROQ_MODEL=
+
+RAZORPAY_KEY_ID=
+RAZORPAY_KEY_SECRET=
+RAZORPAY_WEBHOOK_SECRET=
+
+JUDGE0_API_URL=
+JUDGE0_API_KEY=
+
+YOUTUBE_API_KEY=
+GOOGLE_WEB_RISK_API_KEY=
+VIRUSTOTAL_API_KEY=
+
+EMAIL_PROVIDER_API_KEY=
+EMAIL_FROM=
+
+AI_DAILY_BUDGET=
+AI_MONTHLY_BUDGET=
+MAX_FILE_SIZE_MB=
+LOG_LEVEL=info
+```
+
+Use model identifiers verified against the configured provider.
+
+Do not place private AI keys, payment secrets or service account credentials in VITE-prefixed variables.
+
+Use Google Cloud Secret Manager for production secrets.
+
+---
+
+# PHASE 37: TESTING
+
+Implement automated testing.
+
+## Unit tests
+
+- AI provider routing.
+- AI response validation.
+- Job compatibility scoring.
+- Eligibility checks.
+- Skill gap calculations.
+- Entitlement checks.
+- Credit consumption.
+- Payment signature verification.
+- Request validation.
+
+## Integration tests
+
+- Firebase authentication.
+- Firestore operations.
+- Storage authorization.
+- AI provider integration.
+- Course enrollment.
+- Coding submissions.
+- Job verification.
+- Resume analysis.
+- Skill assessments.
+- Interview workflows.
+- Payment webhooks.
+- Subscription management.
+
+## End-to-end tests
+
+- Student registration.
+- Student onboarding.
+- Learning path generation.
+- Course completion.
+- Coding problem submission.
+- Resume upload.
+- Job verification.
+- Job suitability analysis.
+- Mock interview completion.
+- Subscription purchase.
+- Admin plan creation.
+- Employer registration.
+- Job publication.
+- Application tracking.
+
+## Security tests
+
+- Unauthorized access.
+- Role escalation.
+- Cross-user data access.
+- SSRF attempts.
+- Prompt injection attempts.
+- Hidden test case exposure.
+- Assessment answer exposure.
+- Duplicate webhook processing.
+- Payment amount manipulation.
+- Malicious file uploads.
+- API abuse.
+
+Use mocked external services only in explicitly designated test environments.
+
+Do not use mock AI responses as production functionality.
+
+---
+
+# PHASE 38: CI/CD AND GITHUB
+
+Create GitHub Actions workflows for:
+
+- Dependency installation.
+- Linting.
+- Type checking.
+- Unit tests.
+- Integration tests.
+- End-to-end tests.
+- Security scanning.
+- Frontend production build.
+- Backend Docker build.
+- Artifact Registry publishing.
+- Cloud Run deployment.
+- Firebase Hosting deployment.
+- Firestore rules deployment.
+- Storage rules deployment.
+- Post-deployment verification.
+- Rollback.
+
+Use Workload Identity Federation for cloud authentication.
+
+Maintain meaningful Git commits for verified development milestones.
+
+Do not generate artificial commits.
+
+Never commit:
+
+- API keys.
+- Environment files containing secrets.
+- Service account credentials.
+- Private user data.
+- Payment credentials.
+
+---
+
+# PHASE 39: INITIAL SEED DATA
+
+Create development seed scripts for:
+
+- Career categories.
+- Career roadmap templates.
+- Course categories.
+- Programming languages.
+- DSA topics.
+- Company preparation collections.
+- Original sample coding problems.
+- Skill categories.
+- Assessment templates.
+- Interview templates.
+- Subscription plan templates.
+- Platform configuration.
+
+Use original sample content or authorized resources.
+
+Clearly mark development seed data.
+
+Do not fabricate real job openings, student testimonials, verified employer partnerships or placement outcomes.
+
+Create a secure administrator bootstrap script.
+
+Do not hardcode a production administrator password.
+
+---
+
+# PHASE 40: FINAL DOCUMENTATION
+
+Create:
+
+- README.md
+- ARCHITECTURE.md
+- API_DOCUMENTATION.md
+- FIREBASE_SETUP.md
+- AI_PROVIDER_SETUP.md
+- RAZORPAY_SETUP.md
+- JUDGE0_SETUP.md
+- CLOUD_DEPLOYMENT.md
+- SECURITY.md
+- ADMIN_GUIDE.md
+- STUDENT_GUIDE.md
+- EMPLOYER_GUIDE.md
+- TESTING_GUIDE.md
+- IMPLEMENTATION_PLAN.md
+- IMPLEMENTATION_PROGRESS.md
+- KNOWN_LIMITATIONS.md
+
+Document:
+
+- Local installation.
+- Required software.
+- Environment variables.
+- Firebase configuration.
+- Firestore rules.
+- AI provider configuration.
+- Payment configuration.
+- Code execution configuration.
+- Cloud deployment.
+- Testing.
+- Troubleshooting.
+- Infrastructure costs.
+- External service limitations.
+- Backup and recovery.
+
+---
+
+# PHASE 41: IMPLEMENTATION ORDER
+
+Implement in this order.
+
+Stage 1: Project foundation, folder structure and design system.
+
+Stage 2: Public website and responsive navigation.
+
+Stage 3: Firebase authentication and Firestore configuration.
+
+Stage 4: Student onboarding and dashboard.
+
+Stage 5: Multi-provider AI engine.
+
+Stage 6: Personalized learning roadmaps.
+
+Stage 7: Courses and video learning.
+
+Stage 8: Company-wise DSA sheets.
+
+Stage 9: Secure live coding platform.
+
+Stage 10: Coding contests and assessments.
+
+Stage 11: Resume analyzer and resume builder.
+
+Stage 12: AI skill assessments.
+
+Stage 13: Text-based AI mock interviews.
+
+Stage 14: Voice and video interview integrations.
+
+Stage 15: Job Shield.
+
+Stage 16: Job Match.
+
+Stage 17: Skill gap intelligence.
+
+Stage 18: Agentic AI career orchestration.
+
+Stage 19: AI learning assistant.
+
+Stage 20: AI project mentor.
+
+Stage 21: Student portfolio and certificates.
+
+Stage 22: Job discovery and application tracker.
+
+Stage 23: Employer recruitment portal.
+
+Stage 24: Razorpay payments and entitlement management.
+
+Stage 25: Complete admin panel.
+
+Stage 26: Notifications and scheduled workflows.
+
+Stage 27: Security hardening.
+
+Stage 28: Automated testing.
+
+Stage 29: Cloud deployment configuration.
+
+Stage 30: Documentation and final verification.
+
+---
+
+# PHASE 42: MANDATORY EXECUTION RULES
+
+Start building the actual application immediately.
+
+Do not respond with only an implementation plan.
+
+Do not stop after generating the landing page.
+
+Do not stop after generating the student dashboard.
+
+Do not create buttons that perform no action.
+
+Do not create fake AI responses.
+
+Do not create fake payment success messages.
+
+Do not create fake coding execution results.
+
+Do not create fake job verification reports.
+
+Do not fabricate database records as real production data.
+
+Do not expose private API keys.
+
+Do not execute untrusted code inside the main backend.
+
+Do not activate live payments without approval.
+
+Do not provision paid cloud infrastructure without approval.
+
+Do not claim external services are connected unless verified.
+
+Do not remove working features while implementing new ones.
+
+For every module:
+
+1. Create the frontend.
+2. Create the backend service.
+3. Create the API endpoints.
+4. Create the database integration.
+5. Implement authorization.
+6. Implement validation.
+7. Implement loading and error states.
+8. Implement automated tests.
+9. Verify the module.
+10. Update the implementation tracker.
+
+If a required external credential is missing:
+
+- Implement the integration.
+- Create the required environment variable.
+- Display an honest configuration-required state.
+- Document the setup steps.
+- Continue with independent modules.
+
+If Google AI Studio reaches its execution or context limit:
+
+- Save the current implementation.
+- Update IMPLEMENTATION_PROGRESS.md.
+- Record completed modules.
+- Record pending modules.
+- Record failing tests.
+- Record external service blockers.
+- Resume from the last verified checkpoint.
+
+The final result must be a complete, functional, secure, responsive and deployment-ready Learnova platform.
+
+Begin with Phase 1 and continue sequentially through all phases.
